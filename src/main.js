@@ -43,7 +43,7 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.sha
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(600, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: 'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float h;void main(){vec3 a=vec3(.62,.76,.86),b=vec3(.13,.38,.70);gl_FragColor=vec4(mix(a,b,smoothstep(0.,.55,h)),1.);\n#include <colorspace_fragment>\n}' })));
 const W = buildWorld(scene);
 const actors = new THREE.Group(), lines = new THREE.Group(); scene.add(actors, lines);
-const fire = new Fire(p1(612, 458)); scene.add(fire.g, fire.spray);
+const fire = new Fire(p1(612, 450)); scene.add(fire.g, fire.spray);
 W.hl.visible = W.voidHl.visible = W.noEntry.visible = false;
 
 let view = '', roofK = 1, roofGoal = 1;
@@ -122,6 +122,7 @@ function drawCard(c, s, st) {
     ${s.chips ? `<div class="chips">${s.chips.map((q, j) => `<span class="${j < chip ? 'on' : ''}"><b>${j + 1}</b>${q[0]}<small>${q[1]}</small></span>`).join('')}</div>` : ''}`;
   }
   const t = run.T - s.at[run.i];
+  if (c.pass) { const n = c.pass.filter(q => t >= q).length; $('#card .body>p').textContent = n ? ['Tarik pin pengaman', 'Arahkan nozzle ke pangkal api', 'Tekan tuas APAR', 'Ayunkan dari sisi ke sisi'][n - 1] : c.s; }
   if (c.pass) document.querySelectorAll('.pass li').forEach((l, j) => l.className = t >= c.pass[j] ? (t < (c.pass[j + 1] ?? 99) ? 'now' : 'done') : '');
   if (c.count) document.querySelectorAll('.count li').forEach((l, j) => l.className = t >= c.count[j] ? 'ok' : '');
 }
@@ -139,7 +140,7 @@ function simulate() {
     const a = s.at, sw = a[3] + 4.0, on = T > sw && T < a[4];
     let f = Math.min(1, .3 + T / 3 * .7); if (T > sw) f = Math.max(.55, 1 - (T - sw) * .13); if (T > a[4]) f = Math.min(2.3, f + (T - a[4]) * .7);
     fire.set(f, T); fire.spray.visible = on; loop('crackle-long', !run.paused);
-    if (on) { const P = people[4], src = new THREE.Vector3(.26, 1.28, .62).applyMatrix4(P.g.matrixWorld), sway = T > a[3] + 4.8 ? Math.sin(T * 4) * .3 : 0, to = new THREE.Vector3(...[p1(612, 458)[0] + sway, 1.05, p1(612, 458)[1]]); fire.spray.position.copy(src); fire.spray.lookAt(to); fire.spray.scale.set(1, 1, src.distanceTo(to)); }
+    if (on) { const P = people[4], src = new THREE.Vector3(.26, 1.28, .62).applyMatrix4(P.g.matrixWorld), sway = T > a[3] + 4.8 ? Math.sin(T * 4) * .3 : 0, to = new THREE.Vector3(...[p1(612, 450)[0] + sway, 1.05, p1(612, 450)[1]]); fire.spray.position.copy(src); fire.spray.lookAt(to); fire.spray.scale.set(1, 1, src.distanceTo(to)); }
   } else { fire.set(0, 0); fire.spray.visible = false; }
   const mv = people.filter(p => p.walking).length, inn = people.filter(p => Math.hypot(p.g.position.x - nodes.ap.p[0], p.g.position.z - nodes.ap.p[2]) < 3).length;
   loop('steps-long', mv > 0 && !run.paused && run.k !== 'close');

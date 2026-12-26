@@ -43,7 +43,7 @@ export const VO = {
 export const CAM = {
   home: [[-21, 10.5, 34], [6, 2.6, 7]], f1: [[7.6, 26, 28], [7.6, 0, 7.2]], f2: [[7.4, 30, 29], [7.4, 3.6, 7.4]],
   out: [[-20, 14, 25], [-1.2, 0, 4.4]], ap: [[-14, 6, 11.5], [-3.2, .9, -.8]], wide1: [[4.6, 29, 27], [5.6, 0, 6.6]],
-  door: [[-22, 12.5, 32], [4.6, .8, 7]], meja: [[8.5, 11, 21], [9.5, .5, 9]], dapur: [[11, 10.5, 17.5], [8.4, .8, 6.8]], pass: [[14.6, 5.4, 9.8], [8.6, .7, 6.6]], tangga: [[8, 14, 20], [4, 2.5, 10]],
+  door: [[-22, 12.5, 32], [4.6, .8, 7]], meja: [[8.5, 11, 21], [9.5, .5, 9]], dapur: [[11.5, 12.5, 16], [9.7, .5, 6]], pass: [[11.6, 7.6, 11.2], [9.4, .8, 4.9]], tangga: [[8, 14, 20], [4, 2.5, 10]],
 };
 const STEPQ = [['DROP', 'Merunduk'], ['COVER', 'Berlindung'], ['HOLD ON', 'Berpegangan'], ['EVACUATE', 'Evakuasi']], STEPF = [['ALERT', 'Peringatkan'], ['REPORT', 'Laporkan'], ['P.A.S.S', 'APAR'], ['EVACUATE', 'Evakuasi']];
 const card = (ic, tone, t, s, o = {}) => ({ ic, tone, t, s, ...o });
@@ -97,20 +97,20 @@ export const SC = {
   fire: {
     n: 'Kebakaran', en: 'Fire', tone: 'r', chips: STEPF, fire: 1,
     people: (at) => {
-      const E = at[1] + 1.4, st = [[640, 540], [730, 535], [800, 545], [720, 690]], A = g1(645, 540);
-      const rt = ['hwN hw ' + TO1, 'hwN hw ' + TO1, 'hcN hwN hw ' + TO1, TO1.slice(3)];
-      const ps = st.map((s, i) => ({ c: 0x1c5fa8, f: 1, keys: [{ t: -1, at: g1(...s), face: -2.8, pose: i ? 'stand' : 'shout', f: 9 }, ...(i ? [] : [{ t: at[1], at: g1(...s), face: .4, pose: 'phone' }]), go(i ? E + i * .6 : at[2] - .4, [g1(...s), ...via(rt[i])], i)] }));
-      ps.push({ c: 0xd52b1e, f: 1, apar: at[2] + .2, keys: [{ t: -1, at: g1(905, 690), face: -2.5 }, { t: at[2] + .3, path: new Path([g1(905, 690), ...via('loS loN hcN'), A]), v: 2.2, end: 'stand', face: Math.PI + .3 },
-        { t: at[3] + 2, at: A, face: Math.PI + .33, pose: 'apar', f: 0 }, { t: at[3] + 4.7, at: A, face: Math.PI + .33, pose: 'apar', f: 4 }, go(at[4] + 1.1, [A, ...via('hwN hw ' + TO1)], 5)] });
+      const E = at[1] + 1.4, st = [[775, 412], [730, 535], [800, 545], [720, 690]], A = g1(765, 412); // di sisi mini bar, menghadap jendela dapur
+      const rt = ['b1 loN hcN hwN hw ' + TO1, 'hwN hw ' + TO1, 'hcN hwN hw ' + TO1, TO1.slice(3)];
+      const ps = st.map((s, i) => ({ c: 0x1c5fa8, f: 1, keys: [{ t: -1, at: g1(...s), face: i ? -2.8 : -1.3, pose: i ? 'stand' : 'shout', f: 9 }, ...(i ? [] : [{ t: at[1], at: g1(...s), face: .4, pose: 'phone' }]), go(i ? E + i * .6 : at[2] - .4, [g1(...s), ...via(rt[i])], i)] }));
+      ps.push({ c: 0xd52b1e, f: 1, apar: at[2] + .2, keys: [{ t: -1, at: g1(905, 690), face: -2.5 }, { t: at[2] + .3, path: new Path([g1(905, 690), ...via('loS loN b1'), A]), v: 2.2, end: 'stand', face: -1.28 },
+        { t: at[3] + 2, at: A, face: -1.28, pose: 'apar', f: 0 }, { t: at[3] + 4.7, at: A, face: -1.28, pose: 'apar', f: 4 }, go(at[4] + 1.1, [A, ...via('b1 loN hcN hwN hw ' + TO1)], 5)] });
       return ps;
     },
     steps: [
-      { vo: 'SHOUT', view: 'f1', cam: 'dapur', chip: 1, card: card('fire', 'r', 'FIRE! FIRE!', 'Api di Dapur, lantai 1. Peringatkan secara lisan, gedung ini belum punya sirene') },
+      { vo: 'SHOUT', view: 'f1', cam: 'dapur', chip: 1, card: card('fire', 'r', 'FIRE! FIRE!', 'Api di Dapur. Peringatkan secara lisan, belum ada sirene') },
       { vo: 'L14', view: 'f1', cam: 'dapur', chip: 1, chips: [[3, 2]], routes: [via('hcN hwN hw ' + TO1)], card: card('phone', 'r', 'WARN OTHERS & REPORT', 'Peringatkan & laporkan ke HSE / Security') },
-      { vo: 'L15', view: 'f1', cam: 'dapur', chip: 3, routes: 'keep', card: card('apar', 'r', 'TRAINED PERSONNEL ONLY', 'Api kecil saja, jalur keluar harus tetap aman') },
+      { vo: 'L15', view: 'f1', cam: 'dapur', chip: 3, routes: 'keep', card: card('apar', 'r', 'TRAINED PERSONNEL ONLY', 'Padamkan lewat jendela dapur di sisi mini bar, jalur keluar di belakang') },
       { vo: 'L16', min: 8, view: 'f1', cam: 'pass', chip: 3, card: card('apar', 'r', 'P.A.S.S', 'Cara memakai APAR', { pass: [1.1, 2.1, 3.7, 4.8] }) },
-      { vo: 'L17', min: 7.5, view: 'f1', cam: 'wide1', chip: 4, routes: [[g1(645, 540), ...via('hwN hw ' + TO1)]], card: card('exit', 'g', 'IF UNSAFE, EVACUATE NOW', 'Jika api tak terkendali, segera evakuasi') },
-      { silent: 1, min: 11, vo2: 'L17', view: 'home', cam: 'out', chip: 4, routes: [via('lo o1 o1b ow ap')], card: card('ap', 'g', 'ASSEMBLY POINT', 'Semua orang menuju titik kumpul') },
+      { vo: 'L17', min: 7.5, view: 'f1', cam: 'wide1', chip: 4, routes: [[g1(765, 412), ...via('b1 loN hcN hwN hw ' + TO1)]], card: card('exit', 'g', 'IF UNSAFE, EVACUATE NOW', 'Jika api tak terkendali, segera evakuasi') },
+      { silent: 1, min: 14.5, vo2: 'L17', view: 'home', cam: 'out', chip: 4, routes: [via('lo o1 o1b ow ap')], card: card('ap', 'g', 'ASSEMBLY POINT', 'Semua orang menuju titik kumpul') },
     ],
   },
   muster: {

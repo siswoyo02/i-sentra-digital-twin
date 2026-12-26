@@ -5,7 +5,7 @@ export const H2 = 3.3;
 export const p1 = (x, y) => [(x - 273) / S, (y - 219) / S];
 export const p2 = (x, y) => [(x - 301) / S, (y - 190) / S];
 
-// Bukaan: d pintu, g celah, W jendela besar, w jendela, s jendela kecil tinggi, t jendela tangga, G pintu kaca
+// Bukaan: d pintu, g celah, W jendela besar, w jendela, s jendela kecil tinggi, t jendela tangga, v jendela saji terbuka (dapur-mini bar), G pintu kaca
 export const walls1 = [
   { a: [273, 219], b: [273, 881], ext: 1, o: [[250, 305, 's'], [535, 575, 's'], [635, 727, 't']] },
   { a: [273, 219], b: [538, 219], ext: 1, o: [[303, 383, 'W'], [428, 508, 'W']] },
@@ -17,8 +17,8 @@ export const walls1 = [
   { a: [538, 749], b: [538, 881], o: [[768, 822, 'g']] },
   { a: [273, 484], b: [538, 484], o: [[464, 506, 'd']] },
   { a: [538, 352], b: [538, 484] },
-  { a: [538, 484], b: [692, 484], h: 1 },
-  { a: [692, 352], b: [692, 484], o: [[375, 455, 'd']] },
+  { a: [538, 484], b: [692, 484] },
+  { a: [692, 352], b: [692, 484], o: [[375, 455, 'v']] },
   { a: [450, 484], b: [450, 625], o: [[556, 596, 'd']] },
   { a: [273, 625], b: [450, 625] },
   { a: [320, 487], b: [320, 550], h: 2, t: .05 }, { a: [362, 487], b: [362, 550], h: 2, t: .05 }, { a: [405, 487], b: [405, 550], h: 2, t: .05 },
@@ -64,7 +64,7 @@ export const seats = { sofa: [604, 723, 84, 34], chair: [697, 762, 32, 32], tabl
 // Ruang. Fungsi kamar tamu dan mushola di lantai 2 dari pengguna gedung (tidak tertulis di denah).
 export const rooms = [
   { id: 'meeting', f: 1, n: 'R. Meeting', r: [273, 219, 538, 484], at: 'me', lab: [405, 270], c: 0x9fb4c9 },
-  { id: 'dapur', f: 1, n: 'Dapur', r: [538, 352, 692, 484], at: 'k', lab: [612, 400], c: 0xd9d2c5 },
+  { id: 'dapur', f: 1, n: 'Dapur', r: [538, 352, 692, 484], at: 'k', lab: [590, 366], c: 0xd9d2c5 },
   { id: 'bar', f: 1, n: 'Bar Area', r: [692, 352, 1067, 484], at: 'b1', lab: [815, 400], c: 0xcbb393 },
   { id: 'wc', f: 1, n: 'WC', r: [273, 484, 450, 625], at: 'w', lab: [360, 585], c: 0xc4d6dc },
   { id: 'lobby', f: 1, n: 'Lobby', r: [273, 749, 538, 837], at: 'lo', lab: [450, 800], c: 0xd6d9dc },

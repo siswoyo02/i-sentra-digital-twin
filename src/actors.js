@@ -94,7 +94,8 @@ export class Fire {
   }
   set(k, T) {
     this.g.visible = k > .01; if (!this.g.visible) { this.li.intensity = 0; return; }
-    this.fl.forEach((m, i) => { const f = .8 + .25 * Math.sin(T * (9 + i) + i * 1.7) + .12 * Math.sin(T * 23 + i); m.scale.set(k, k * f, k); const a = i * 2.4, r = (i < 3 ? 0 : .3) * k; m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.rotation.z = Math.sin(T * 6 + i) * .12; });
+    const h = Math.min(k, 1.2); // lebar dibatasi supaya nyala tidak menembus tembok dapur
+    this.fl.forEach((m, i) => { const f = .8 + .25 * Math.sin(T * (9 + i) + i * 1.7) + .12 * Math.sin(T * 23 + i); m.scale.set(h, k * f, h); const a = i * 2.4, r = (i < 3 ? 0 : .3) * h; m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.rotation.z = Math.sin(T * 6 + i) * .12; });
     this.sm.forEach((m, i) => { const q = (T * .28 + i / 14) % 1; m.position.set(Math.sin(i * 2 + T * .5) * .35 * k + q * 1.1 * k, .7 * k + q * 2.7 * Math.sqrt(k), Math.cos(i * 3) * .3 * k + q * .5); m.scale.setScalar((.4 + q * 1.5) * Math.sqrt(k)); m.material.opacity = .34 * (1 - q); });
     this.li.intensity = 14 * k * (1 + .2 * Math.sin(T * 17));
   }
