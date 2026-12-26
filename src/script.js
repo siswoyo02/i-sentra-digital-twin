@@ -43,7 +43,7 @@ export const VO = {
 export const CAM = {
   home: [[-21, 10.5, 34], [6, 2.6, 7]], f1: [[7.6, 26, 28], [7.6, 0, 7.2]], f2: [[7.4, 30, 29], [7.4, 3.6, 7.4]],
   out: [[-20, 14, 25], [-1.2, 0, 4.4]], ap: [[-14, 6, 11.5], [-3.2, .9, -.8]], wide1: [[4.6, 29, 27], [5.6, 0, 6.6]],
-  door: [[-22, 12.5, 32], [4.6, .8, 7]], meja: [[8.5, 11, 21], [9.5, .5, 9]], dapur: [[11.5, 12.5, 16], [9.7, .5, 6]], pass: [[11.6, 7.6, 11.2], [9.4, .8, 4.9]], tangga: [[8, 14, 20], [4, 2.5, 10]],
+  door: [[-22, 12.5, 32], [4.6, .8, 7]], meja: [[8.5, 11, 21], [9.5, .5, 9]], dapur: [[11.5, 12.5, 16], [9.7, .5, 6]], pass: [[14.3, 5, 9.6], [9.5, .9, 4.6]], tangga: [[8, 14, 20], [4, 2.5, 10]],
 };
 const STEPQ = [['DROP', 'Merunduk'], ['COVER', 'Berlindung'], ['HOLD ON', 'Berpegangan'], ['EVACUATE', 'Evakuasi']], STEPF = [['ALERT', 'Peringatkan'], ['REPORT', 'Laporkan'], ['P.A.S.S', 'APAR'], ['EVACUATE', 'Evakuasi']];
 const card = (ic, tone, t, s, o = {}) => ({ ic, tone, t, s, ...o });

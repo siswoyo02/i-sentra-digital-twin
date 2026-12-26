@@ -25,13 +25,13 @@ class Batch {
     return g;
   }
 }
-const OPEN = { d: [0, 2.2], g: [0, 2.4], G: [0, 2.5], W: [.35, 2.8], w: [1, 2.6], s: [2.1, 2.7], t: [1.5, 2.9], v: [1, 2.3] };
+const OPEN = { d: [0, 2.2], g: [0, 2.4], G: [0, 2.5], W: [.35, 2.8], w: [1, 2.6], s: [2.1, 2.7], t: [1.5, 2.9], v: [.95, 1.45] };
 
 function buildWalls(list, P, y0, H, cut) {
   const b = new Batch(), top = cut || H;
   for (const w of list) {
     const [ax, az] = P(...w.a), [bx, bz] = P(...w.b), alongX = w.a[1] === w.b[1], t = w.t || (w.ext ? .2 : .13);
-    const o0 = alongX ? P(0, 0)[0] : P(0, 0)[1], fix = alongX ? az : ax, h = Math.min(w.h || H, top), mat = w.ext ? M.wall : M.wallIn;
+    const o0 = alongX ? P(0, 0)[0] : P(0, 0)[1], fix = alongX ? az : ax, h = Math.min(w.h || H, cut ? w.cutH || top : top), mat = w.ext ? M.wall : M.wallIn;
     const seg = (m, u0, u1, lo, hi, tt = t) => { hi = Math.min(hi, h); if (u1 - u0 < .01 || hi - lo < .01) return;
       alongX ? b.box(m, u0, u1, y0 + lo, y0 + hi, fix - tt / 2, fix + tt / 2) : b.box(m, fix - tt / 2, fix + tt / 2, y0 + lo, y0 + hi, u0, u1);
     };
@@ -40,14 +40,14 @@ function buildWalls(list, P, y0, H, cut) {
     for (const [f, g, k] of [...(w.o || [])].sort((p, q) => p[0] - q[0])) {
       const u0 = f / S + o0, u1 = g / S + o0, [lo, hi] = OPEN[k];
       seg(mat, u, u0, 0, h); cap(u, u0, h);
-      seg(mat, u0, u1, 0, lo); if (lo >= h) cap(u0, u1, h); seg(mat, u0, u1, hi, h);
+      seg(mat, u0, u1, 0, lo); if (lo >= h || hi < h) cap(u0, u1, h); seg(mat, u0, u1, hi, h);
       if ('WwstG'.includes(k)) {
         seg(M.glass, u0, u1, lo, hi, .04);
         const F = .07, mid = (u0 + u1) / 2;
         seg(M.frame, u0, u0 + F, lo, hi, t + .04); seg(M.frame, u1 - F, u1, lo, hi, t + .04); seg(M.frame, mid - F / 2, mid + F / 2, lo, hi, .1);
         seg(M.frame, u0, u1, lo, lo + F, t + .04); seg(M.frame, u0, u1, hi - F, hi, t + .04);
       } else if (k === 'v') {
-        seg(M.frame, u0, u0 + .06, lo, hi, t + .06); seg(M.frame, u1 - .06, u1, lo, hi, t + .06); seg(M.wood, u0, u1, lo - .05, lo + .01, t + .3);
+        seg(M.frame, u0, u0 + .06, lo, hi, t + .06); seg(M.frame, u1 - .06, u1, lo, hi, t + .06); seg(M.frame, u0, u1, hi, hi + .05, t + .06); seg(M.wood, u0, u1, lo - .05, lo, t + .2);
       } else if (k === 'd') { // daun pintu terbuka
         seg(M.frame, u0, u0 + .05, 0, hi, t + .05); seg(M.frame, u1 - .05, u1, 0, hi, t + .05);
         const dh = Math.min(hi, h) - .02, L = u1 - u0 - .1, s = w.ext ? -1 : 1;

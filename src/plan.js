@@ -5,7 +5,7 @@ export const H2 = 3.3;
 export const p1 = (x, y) => [(x - 273) / S, (y - 219) / S];
 export const p2 = (x, y) => [(x - 301) / S, (y - 190) / S];
 
-// Bukaan: d pintu, g celah, W jendela besar, w jendela, s jendela kecil tinggi, t jendela tangga, v jendela saji terbuka (dapur-mini bar), G pintu kaca
+// Bukaan: d pintu, g celah, W jendela besar, w jendela, s jendela kecil tinggi, t jendela tangga, v jendela saji terbuka (dapur-mini bar, 1 x 0,5 m), G pintu kaca
 export const walls1 = [
   { a: [273, 219], b: [273, 881], ext: 1, o: [[250, 305, 's'], [535, 575, 's'], [635, 727, 't']] },
   { a: [273, 219], b: [538, 219], ext: 1, o: [[303, 383, 'W'], [428, 508, 'W']] },
@@ -18,7 +18,7 @@ export const walls1 = [
   { a: [273, 484], b: [538, 484], o: [[464, 506, 'd']] },
   { a: [538, 352], b: [538, 484] },
   { a: [538, 484], b: [692, 484] },
-  { a: [692, 352], b: [692, 484], o: [[375, 455, 'v']] },
+  { a: [692, 352], b: [692, 484], o: [[408, 452.1, 'v']], cutH: 1.62 },
   { a: [450, 484], b: [450, 625], o: [[556, 596, 'd']] },
   { a: [273, 625], b: [450, 625] },
   { a: [320, 487], b: [320, 550], h: 2, t: .05 }, { a: [362, 487], b: [362, 550], h: 2, t: .05 }, { a: [405, 487], b: [405, 550], h: 2, t: .05 },
