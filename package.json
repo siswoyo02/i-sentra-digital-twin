@@ -1,0 +1,14 @@
+{
+  "name": "i-sentra-digital-twin",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.js",
+    "test": "esbuild test/paths.mjs --bundle --platform=node --format=esm --outfile=node_modules/.t.mjs --log-level=error && node node_modules/.t.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Digital Twin Evakuasi | Marketing Office i-Sentra @Lamongan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Model 3D Marketing Office i-Sentra"></canvas>
+<header id="bar" class="glass">
+  <img src="assets/logo-isentra-header.png" alt="i-Sentra @Lamongan">
+  <div class="ttl"><b>Digital Twin Evakuasi</b><small>Marketing Office</small></div>
+  <nav class="tabs" aria-label="Tampilan"><button data-v="home">Beranda</button><button data-v="f1">Lantai 1</button><button data-v="f2">Lantai 2</button></nav>
+  <div id="clk"></div>
+  <button id="snd" class="icon" aria-label="Suara" aria-pressed="true" title="Matikan suara"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="w" d="M17 8c2 2 2 6 0 8M19.500 5.500c4 4 4 9 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="dbtn">Dashboard</button>
+</header>
+<aside id="left" class="glass" aria-label="Panel"></aside>
+<aside id="card" class="glass" aria-live="polite"></aside>
+<section id="play-bar" aria-label="Pemutar skenario">
+  <p id="cap"></p>
+  <div class="glass ctrl"><button id="prev" class="icon" aria-label="Langkah sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button><button id="play" class="icon" aria-label="Jeda"></button><button id="next" class="icon" aria-label="Langkah berikutnya"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5v14l10-7z"/></svg></button><div id="rail"></div><div id="hud"></div></div>
+</section>
+<main id="dash" class="glass" hidden></main>
+<div id="load"><p>Memuat model 3D…</p></div>
+<script src="app.js"></script>
+</body>
+</html>
