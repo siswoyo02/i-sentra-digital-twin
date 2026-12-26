@@ -16,7 +16,7 @@ Model 3D interaktif dari video induksi darurat (denah, demo evakuasi, gempa, keb
 
 ## Yang merupakan perkiraan
 - Tinggi lantai (3,6 m dan 3,3 m), jendela, perabot lantai 2, dan taman: denah tidak mencantumkannya, dibuat mengikuti foto.
-- Nama ruang lantai 2 menurut letaknya, karena denah tidak memberi nama.
+- Fungsi ruang lantai 2 (tiga kamar tamu dan mushola) dari pengelola gedung; susunan perabotnya ilustrasi. Sajadah menghadap sisi barat denah, bukan arah kiblat hasil ukur.
 - Waktu evakuasi: jarak denah dibagi 1,2 m/dtk, tangga 1,8 kali lebih lambat. Bukan hasil latihan.
 - Lokasi pintu keluar dan APAR perlu dikonfirmasi HSE.
 

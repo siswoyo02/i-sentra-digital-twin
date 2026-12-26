@@ -64,7 +64,7 @@ export const SC = {
   },
   demo: {
     n: 'Demo Evakuasi', en: 'Evacuation demonstration', tone: 'b',
-    people: () => [0, 1, 2, 3].map(i => ({ c: 0x1c5fa8, f: 2, keys: [{ t: -1, at: g2(1000 - i * 42, 420), face: -1.5 }, go(1.2 + (3 - i) * -.0 + i * -.0 + .5 * i, [g2(1000 - i * 42, 420), ...via('ne1 ne0 n1 ' + STAIR)].filter((p, k) => k === 0 || p[0] < (1000 - i * 42 - 301) / 44.1), i, { t: 1 + (3 - i) * .55 })] })),
+    people: () => [0, 1, 2, 3].map(i => ({ c: 0x1c5fa8, f: 2, keys: [{ t: -1, at: g2(965 - i * 35, 420), face: -1.5 }, go(1.2 + (3 - i) * -.0 + i * -.0 + .5 * i, [g2(965 - i * 35, 420), ...via('ne1 ne0 n1 ' + STAIR)].filter((p, k) => k === 0 || p[0] < (965 - i * 35 - 301) / 44.1), i, { t: 1 + (3 - i) * .55 })] })),
     steps: [
       { vo: 'L07', min: 5.6, view: 'f2', cam: 'f2', voidHl: 1, routes: [via('ne ne1 ne0 n1 c2b c2 w2c T0 top m1 l1')], card: card('walk', 'g', 'WALK CALMLY', 'Berjalan dengan tenang') },
       { silent: 1, min: 4.2, view: 'f2', cam: 'tangga', routes: 'keep', card: card('stairs', 'g', 'USE THE HANDRAIL', 'Gunakan pegangan tangga'), vo2: 'L07' },

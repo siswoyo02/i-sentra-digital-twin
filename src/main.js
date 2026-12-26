@@ -108,7 +108,7 @@ function stop(home = true) {
 }
 function idle() { // orang dalam aktivitas normal
   const g = (x, y, f, fl = 1) => { const [a, b] = (fl === 1 ? p1 : p2)(x, y); return { c: [0x1c5fa8, 0x3f6f78, 0x6b7785, 0x2a3a55][(x + y) % 4], f: fl, keys: [{ t: -1, at: [a, fl === 1 ? 0 : H1, b], face: f }] }; };
-  return [g(355, 298, 0), g(455, 410, 3.1), g(700, 545, 0), g(880, 680, 3.1), g(835, 735, 0), g(640, 735, 0), g(985, 560, 1.5), g(480, 262, 1.5, 2), g(1000, 430, 1.5, 2), g(620, 755, 0, 2), g(860, 560, 0, 2)];
+  return [g(355, 298, 0), g(455, 410, 3.1), g(700, 545, 0), g(880, 680, 3.1), g(835, 735, 0), g(640, 735, 0), g(985, 560, 1.5), g(480, 262, 1.5, 2), g(945, 440, 1.5, 2), g(403, 748, -1.57, 2), g(403, 780, -1.57, 2), g(340, 785, -1.57, 2), g(860, 560, 0, 2)];
 }
 function drawCard(c, s, st) {
   const chip = [...(st.chips || [])].reverse().find(q => run.T - s.at[run.i] >= q[0])?.[1] ?? st.chip ?? 0, key = c.t + chip;

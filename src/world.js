@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { S, H1, H2, p1, p2, walls1, walls2, shelters, rooms, nodes } from './plan.js';
+import { S, H1, H2, p1, p2, walls1, walls2, shelters, rooms, nodes, beds } from './plan.js';
 
 const lam = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
 export const M = {
@@ -8,7 +8,7 @@ export const M = {
   door: lam(0x6b3a2a), roof: lam(0xa3adb6), fascia: lam(0x24272b), soffit: lam(0xf3f3f0), slab: lam(0xc9ccd0), stair: lam(0xb9a78d), rail: lam(0x59636e),
   wood: lam(0x8a5a37), table: lam(0x8a5a37, { transparent: true }), chair: lam(0x2c4f7c), sofa: lam(0x3f6f78), white: lam(0xf5f5f5), dark: lam(0x2a2f36), steel: lam(0xaeb6bd),
   green: lam(0x3f9a44), green2: lam(0x2f7f3b), green3: lam(0x58b04e), trunk: lam(0x7a5a3d), grass: lam(0x6fae54), curb: lam(0xa9a7a1), hill: lam(0x7fa883), hill2: lam(0x9bb7b4),
-  red: lam(0xd52b1e), bin: lam(0x1f5f9c), lamp: lam(0x4a5058), sign: lam(0x00843d),
+  red: lam(0xd52b1e), bin: lam(0x1f5f9c), blanket: lam(0x3f6f94), runner: lam(0xd9b25f), shade: lam(0xffe2a8), lamp: lam(0x4a5058), sign: lam(0x00843d),
 };
 class Batch {
   constructor() { this.m = new Map(); }
@@ -82,6 +82,14 @@ function roomFloors(f) {
     if (r.id === 'se') { g.add(flat([p2(895, 586), p2(1095, 586), p2(1095, 851), p2(830, 851), p2(830, 718), p2(895, 718)], y, lam(r.c))); return; }
     g.add(flat(rect(...a, ...b), y + (r.id === 'lounge' ? .004 : 0), lam(r.c)));
   });
+  if (f === 2) {
+    for (const r of [[301, 322, 505, 393], [968, 515, 1095, 586], [968, 586, 1095, 655]]) g.add(flat(rect(...p2(r[0], r[1]), ...p2(r[2], r[3])), y + .006, lam(0xc4d6dc)));
+    // sajadah menghadap barat (sisi as A denah); imam di depan
+    const t = canvasTex(256, 144, (c, w, h) => { c.fillStyle = '#8c2f39'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e6c67a'; c.lineWidth = 5; c.strokeRect(9, 9, w - 18, h - 18); c.fillStyle = '#1f5a48'; c.beginPath(); c.moveTo(232, 26); c.lineTo(90, 26); c.quadraticCurveTo(52, 34, 28, 72); c.quadraticCurveTo(52, 110, 90, 118); c.lineTo(232, 118); c.closePath(); c.fill(); c.lineWidth = 4; c.stroke(); c.fillStyle = '#e6c67a'; c.beginPath(); c.arc(92, 72, 13, 0, 7); c.fill(); });
+    const m = [[340, 785]]; for (const x of [403, 458, 513, 568]) for (const z of [748, 780, 812]) m.push([x, z]);
+    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.12, .63).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: t }), m.length); im.receiveShadow = true;
+    m.forEach((q, i) => { const [X, Z] = p2(...q); im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(X, y + .02, Z)); }); im.computeBoundingSphere(); g.add(im);
+  }
   return g;
 }
 
@@ -114,16 +122,30 @@ function furniture1() {
 function plant(b, x, z, y) { b.cyl(M.white, x, y, y + .35, z, .14, .19); for (let i = 0; i < 3; i++) b.add(M.green, new THREE.IcosahedronGeometry(.26, 0), x + Math.cos(i * 2) * .1, y + .6 + i * .2, z + Math.sin(i * 2) * .1, i); }
 function furniture2() {
   const b = new Batch(), y = H1;
-  const desk = (px, py, r) => { const [X, Z] = p2(px, py), c = Math.cos(r), s = Math.sin(r), at = (dx, dz) => [X + dx * c + dz * s, Z - dx * s + dz * c];
-    b.add(M.wood, new THREE.BoxGeometry(1.4, .06, .7), X, y + .74, Z, r); for (const d of [-.62, .62]) { const [q, w] = at(d, 0); b.add(M.steel, new THREE.BoxGeometry(.05, .72, .6), q, y + .36, w, r); }
-    { const [q, w] = at(0, -.18); b.add(M.dark, new THREE.BoxGeometry(.6, .36, .04), q, y + 1.02, w, r); }
-    { const [q, w] = at(0, .6); b.add(M.chair, new THREE.BoxGeometry(.45, .08, .45), q, y + .47, w, r); b.cyl(M.dark, q, y, y + .44, w, .05); }
-    { const [q, w] = at(0, .8); b.add(M.chair, new THREE.BoxGeometry(.45, .5, .06), q, y + .78, w, r); } };
-  desk(360, 225, 0); desk(445, 225, 0); desk(365, 820, Math.PI); desk(450, 820, Math.PI); desk(590, 820, Math.PI); desk(680, 820, Math.PI);
-  desk(1055, 370, -Math.PI / 2); desk(1055, 460, -Math.PI / 2); desk(1055, 700, -Math.PI / 2); desk(1055, 800, -Math.PI / 2); desk(950, 815, Math.PI);
+  const bx = (m, x0, z0, x1, z1, lo, hi) => { const [a, c] = p2(x0, z0), [d, e] = p2(x1, z1); b.box(m, a, d, y + lo, y + hi, c, e); };
+  const chair = (px, py, r) => { const [X, Z] = p2(px, py); b.add(M.chair, new THREE.BoxGeometry(.45, .08, .45), X, y + .47, Z, r); b.cyl(M.dark, X, y, y + .44, Z, .05); b.add(M.chair, new THREE.BoxGeometry(.45, .5, .06), X + Math.sin(r) * .2, y + .75, Z + Math.cos(r) * .2, r); };
+  // kamar tamu: tempat tidur, nakas, lampu, lemari, meja
+  for (const [x, z, l, w, s] of beds) {
+    const W0 = s === 'w', X = u => W0 ? x + u : x + l - u, seg = (m, u0, u1, z0, z1, lo, hi) => bx(m, Math.min(X(u0), X(u1)), z0, Math.max(X(u0), X(u1)), z1, lo, hi);
+    seg(M.wood, 0, 4, z - 3, z + w + 3, 0, 1.1); seg(M.wood, 4, l, z, z + w, .08, .3); seg(M.white, 4, l - 1, z + 1, z + w - 1, .3, .56);
+    seg(M.blanket, 34, l, z - .5, z + w + .5, .34, .6); seg(M.runner, l - 22, l - 8, z - 1, z + w + 1, .34, .625);
+    for (const k of [z + 5, z + w / 2 + 3]) seg(M.white, 7, 26, k, k + w / 2 - 8, .56, .7);
+    for (const k of [z - 20, z + w + 5]) { seg(M.wood, 1, 17, k, k + 15, 0, .5); const [q, r] = p2(X(9), k + 7.5); b.cyl(M.steel, q, y + .5, y + .7, r, .03); b.cyl(M.shade, q, y + .7, y + .93, r, .14, .1); }
+  }
+  bx(M.wood, 538, 196, 561, 262, 0, 1.95); bx(M.wood, 960, 488, 1035, 511, 0, 1.95); bx(M.wood, 1010, 659, 1085, 682, 0, 1.95);
+  bx(M.wood, 425, 298, 490, 318, .7, .76); bx(M.dark, 435, 314, 480, 317, .85, 1.3); bx(M.wood, 950, 326, 1015, 346, .7, .76); bx(M.dark, 960, 327, 1005, 330, .85, 1.3); bx(M.wood, 915, 828, 980, 847, .7, .76); bx(M.dark, 925, 844, 970, 847, .85, 1.3);
+  for (const [q, r] of [[427, 300], [487, 300], [952, 328], [1012, 328], [917, 830], [977, 830]]) bx(M.wood, q - 1.5, r, q + 1.5, r + 15, 0, .7);
+  chair(457, 288, Math.PI); chair(982, 358, 0); chair(947, 816, Math.PI);
+  // kamar mandi dalam
+  for (const [q, r] of [[430, 378], [1078, 550], [1078, 620]]) bx(M.white, q - 9, r - 9, q + 9, r + 9, 0, .42);
+  bx(M.white, 375, 372, 400, 389, .7, .85); bx(M.white, 1010, 570, 1035, 583, .7, .85); bx(M.white, 1010, 590, 1035, 603, .7, .85); bx(M.glass, 459, 326, 461, 389, 0, 1.3);
+  // mushola: rak mukena, rak Al-Qur'an, rak sepatu di luar pintu
+  bx(M.wood, 700, 832, 755, 847, 0, 1.2); for (let i = 0; i < 7; i++) bx(i % 2 ? M.green2 : M.runner, 703 + i * 7, 830, 708 + i * 7, 836, .75, 1.05);
+  bx(M.steel, 620, 838, 680, 841, 1.25, 1.3); bx(M.steel, 620, 838, 622, 841, 0, 1.3); bx(M.steel, 678, 838, 680, 841, 0, 1.3); for (let i = 0; i < 5; i++) bx(M.white, 626 + i * 11, 836, 634 + i * 11, 843, .35, 1.25);
+  bx(M.wood, 546, 699, 562, 714, 0, .45);
   for (const x of [324, 368, 411, 455]) { const [X, Z] = p2(x, 415); b.box(M.white, X - .2, X + .2, y, y + .42, Z - .3, Z + .3); }
   { const [a, c] = p2(305, 571), [d, e] = p2(482, 597); b.box(M.wood, a, d, y, y + 1, c, e); }
-  for (const q of [[318, 305], [585, 340], [875, 340], [1078, 340], [1078, 835]]) plant(b, ...p2(...q), y);
+  for (const q of [[550, 280], [585, 340], [875, 340], [1078, 340]]) plant(b, ...p2(...q), y);
   // railing void + tangga
   const [vx, vz] = p2(567, 454), [wx, wz] = p2(830, 714); railing(b, vx, vz, wx, vz, y, 1.05); railing(b, vx, vz, vx, wz, y, 1.05); railing(b, wx, vz, wx, wz, y, 1.05);
   return b.build();

@@ -56,7 +56,10 @@ export const shelters = [
   [606, 576, 338, 72, 'Hall'], [624, 750, 96, 74, 'Games'], [778, 746, 108, 78, 'Games'], [922, 752, 84, 78, 'Games'],
 ];
 
-// Ruang. Lantai 2 tidak diberi nama di denah, jadi dinamai menurut letaknya.
+// Tempat tidur kamar tamu lantai 2 (piksel denah 2): x, y, panjang, lebar, sisi kepala.
+export const beds = [[305, 214, 90, 78, 'w'], [1000, 380, 91, 80, 'e'], [1000, 722, 91, 80, 'e']];
+
+// Ruang. Fungsi kamar tamu dan mushola di lantai 2 dari pengguna gedung (tidak tertulis di denah).
 export const rooms = [
   { id: 'meeting', f: 1, n: 'R. Meeting', r: [273, 219, 538, 484], at: 'me', lab: [405, 270], c: 0x9fb4c9 },
   { id: 'dapur', f: 1, n: 'Dapur', r: [538, 352, 692, 484], at: 'k', lab: [612, 400], c: 0xd9d2c5 },
@@ -66,12 +69,12 @@ export const rooms = [
   { id: 'games', f: 1, n: 'Games Area', r: [538, 749, 1067, 881], at: 'gE', lab: [845, 862], c: 0xc9ab84 },
   { id: 'lounge', f: 1, n: 'Lounge', r: [945, 484, 1067, 749], at: 'loS', lab: [1000, 600], c: 0xcfc6ba },
   { id: 'hall', f: 1, n: 'Hall', r: [450, 484, 945, 749], at: 'hcS', lab: [775, 540], c: 0xdcdcd8 },
-  { id: 'nw', f: 2, n: 'Ruang Barat Laut', r: [301, 190, 565, 393], at: 'nw', lab: [430, 255], c: 0x9fb4c9 },
+  { id: 'nw', f: 2, n: 'Kamar Tamu 1', r: [301, 190, 565, 393], at: 'nw', lab: [455, 250], c: 0x9fb4c9 },
   { id: 'wc2', f: 2, n: 'WC Lantai 2', r: [301, 393, 478, 527], at: 'w2', lab: [400, 490], c: 0xc4d6dc },
   { id: 'store', f: 2, n: 'Ruang Kecil Selatan', r: [765, 718, 830, 851], at: 'sr', lab: [797, 800], c: 0xc9c3b8 },
-  { id: 'sel', f: 2, n: 'Ruang Selatan', r: [301, 718, 765, 851], at: 's2', lab: [600, 785], c: 0xc9ab84 },
-  { id: 'ne', f: 2, n: 'Ruang Timur Laut', r: [895, 322, 1095, 586], at: 'ne', lab: [1000, 410], c: 0xcbb393 },
-  { id: 'se', f: 2, n: 'Ruang Tenggara', r: [830, 586, 1095, 851], at: 'se', lab: [985, 770], c: 0xcbb393, not: [830, 586, 895, 718] },
+  { id: 'sel', f: 2, n: 'Mushola', r: [301, 718, 765, 851], at: 's2', lab: [660, 765], c: 0x3f7f68 },
+  { id: 'ne', f: 2, n: 'Kamar Tamu 2', r: [895, 322, 1095, 586], at: 'ne', lab: [955, 465], c: 0xcbb393 },
+  { id: 'se', f: 2, n: 'Kamar Tamu 3', r: [830, 586, 1095, 851], at: 'se', lab: [945, 720], c: 0xcbb393, not: [830, 586, 895, 718] },
   { id: 'kor', f: 2, n: 'Koridor Lantai 2', r: [478, 322, 895, 718], at: 'n1', lab: [700, 390], c: 0xdcdcd8 },
 ];
 
@@ -86,7 +89,7 @@ n1('b1', 930, 420); n1('bd', 988, 395); n1('xb', 988, 310, 'EXIT Bar Area');
 n1('k', 625, 415); n1('xk', 625, 310, 'EXIT Dapur'); n1('xm', 562, 310, 'EXIT 2 (R. Meeting)'); n1('xn', 562, 168); n1('xw', 84, 168);
 n1('gW', 600, 715); n1('gE', 900, 715); n1('w', 425, 576);
 n2('nw', 470, 260); n2('nwd', 535, 300); n2('nwe', 535, 366); n2('c3', 592, 366); n2('c2b', 592, 422); n2('c2', 525, 425); n2('T0', 525, 628);
-n2('n1', 700, 422); n2('ne0', 862, 422); n2('ne1', 925, 418); n2('ne', 1000, 420); n2('se0', 862, 690); n2('se1', 862, 765); n2('se', 1000, 760);
+n2('n1', 700, 422); n2('ne0', 862, 422); n2('ne1', 925, 418); n2('ne', 955, 420); n2('se0', 862, 690); n2('se1', 862, 765); n2('se', 955, 760);
 n2('s0', 522, 695); n2('s1', 522, 770); n2('s2', 650, 790); n2('sd', 738, 742); n2('sr', 795, 760);
 n2('w2', 425, 490); n2('w2d', 354, 500); n2('w2o', 354, 548); n2('w2c', 525, 548);
 const raw = (id, p, f) => { N[id] = { p, e: [], f }; };

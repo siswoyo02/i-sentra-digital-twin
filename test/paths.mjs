@@ -2,7 +2,7 @@
 const any = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 1 : any, apply: () => any, set: () => true });
 globalThis.document = { createElement: () => any };
 import fs from 'node:fs';
-const { walls1, walls2, p1, p2, H1, S, rooms, route, shelters } = await import('../src/plan.js');
+const { walls1, walls2, p1, p2, H1, S, rooms, route, shelters, beds } = await import('../src/plan.js');
 const { SC, ORDER, VO } = await import('../src/script.js'); const { Path } = await import('../src/actors.js');
 let bad = 0; const seen = new Set(); const fail = m => { const k = m.replace(/@.*/, ''); if (!seen.has(k)) { seen.add(k); bad++; console.log('GAGAL', m); } };
 const segs = f => (f === 1 ? walls1 : walls2).map((w, i) => { const P = f === 1 ? p1 : p2, a = P(...w.a), b = P(...w.b), X = w.a[1] === w.b[1], o = P(0, 0)[X ? 0 : 1]; return { i, X, fix: X ? a[1] : a[0], lo: X ? a[0] : a[1], hi: X ? b[0] : b[1], op: (w.o || []).filter(q => 'dgG'.includes(q[2])).map(q => [q[0] / S + o, q[1] / S + o]) }; });
@@ -11,6 +11,7 @@ function test(name, path, tables = true) {
   for (let d = 0; d <= path.total; d += .05) {
     const { p } = path.at(d), f = p.y > H1 - .3 ? 2 : p.y < .3 ? 1 : 0; if (!f) continue;
     for (const s of W[f]) { const u = s.X ? p.x : p.z, v = s.X ? p.z : p.x; if (Math.abs(v - s.fix) < .1 && u > s.lo && u < s.hi && !s.op.some(o => u >= o[0] && u <= o[1])) fail(`${name}: dinding L${f}#${s.i} @${p.x.toFixed(2)},${p.z.toFixed(2)}`); }
+    if (f === 2) for (const [x, y, l, w] of beds) { const [a, c] = p2(x, y), [e, g] = p2(x + l, y + w); if (p.x > a && p.x < e && p.z > c && p.z < g) fail(`${name}: tempat tidur @${p.x.toFixed(2)},${p.z.toFixed(2)}`); }
     if (tables && f === 1) for (const [x, y, w, h, n] of shelters) { const [a, c] = p1(x, y), [e, g] = p1(x + w, y + h); if (p.x > a && p.x < e && p.z > c && p.z < g) fail(`${name}: meja ${n} @${p.x.toFixed(2)},${p.z.toFixed(2)}`); }
   }
 }
