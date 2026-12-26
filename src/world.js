@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { S, H1, H2, p1, p2, walls1, walls2, shelters, rooms, nodes, beds } from './plan.js';
+import { S, H1, H2, p1, p2, walls1, walls2, shelters, rooms, nodes, beds, seats } from './plan.js';
 
 const lam = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
 export const M = {
@@ -8,7 +8,7 @@ export const M = {
   door: lam(0x6b3a2a), roof: lam(0xa3adb6), fascia: lam(0x24272b), soffit: lam(0xf3f3f0), slab: lam(0xc9ccd0), stair: lam(0xb9a78d), rail: lam(0x59636e),
   wood: lam(0x8a5a37), table: lam(0x8a5a37, { transparent: true }), chair: lam(0x2c4f7c), sofa: lam(0x3f6f78), white: lam(0xf5f5f5), dark: lam(0x2a2f36), steel: lam(0xaeb6bd),
   green: lam(0x3f9a44), green2: lam(0x2f7f3b), green3: lam(0x58b04e), trunk: lam(0x7a5a3d), grass: lam(0x6fae54), curb: lam(0xa9a7a1), hill: lam(0x7fa883), hill2: lam(0x9bb7b4),
-  red: lam(0xd52b1e), bin: lam(0x1f5f9c), blanket: lam(0x3f6f94), runner: lam(0xd9b25f), shade: lam(0xffe2a8), lamp: lam(0x4a5058), sign: lam(0x00843d),
+  red: lam(0xd52b1e), bin: lam(0x1f5f9c), cushion: lam(0x6fa3a8), blanket: lam(0x3f6f94), runner: lam(0xd9b25f), shade: lam(0xffe2a8), lamp: lam(0x4a5058), sign: lam(0x00843d),
 };
 class Batch {
   constructor() { this.m = new Map(); }
@@ -142,6 +142,13 @@ function furniture2() {
   // mushola: rak mukena, rak Al-Qur'an, rak sepatu di luar pintu
   bx(M.wood, 700, 832, 755, 847, 0, 1.2); for (let i = 0; i < 7; i++) bx(i % 2 ? M.green2 : M.runner, 703 + i * 7, 830, 708 + i * 7, 836, .75, 1.05);
   bx(M.steel, 620, 838, 680, 841, 1.25, 1.3); bx(M.steel, 620, 838, 622, 841, 0, 1.3); bx(M.steel, 678, 838, 680, 841, 0, 1.3); for (let i = 0; i < 5; i++) bx(M.white, 626 + i * 11, 836, 634 + i * 11, 843, .35, 1.25);
+  { // tempat duduk santai setelah salat: sofa menempel dinding utara mushola, satu kursi, meja kecil
+    const [x, z, w, d] = seats.sofa, [cx, cz, cw, cd] = seats.chair, [tx, tz, tw, td] = seats.table;
+    bx(M.sofa, x, z, x + w, z + d, .1, .4); bx(M.sofa, x, z, x + w, z + 9, .4, .85); bx(M.sofa, x, z, x + 7, z + d, .4, .62); bx(M.sofa, x + w - 7, z, x + w, z + d, .4, .62);
+    for (const k of [0, 1]) { bx(M.cushion, x + 8 + k * 34.5, z + 9, x + 41.5 + k * 34.5, z + d - 1, .4, .5); bx(M.runner, x + 12 + k * 40, z + 9, x + 28 + k * 40, z + 14, .5, .8); }
+    bx(M.sofa, cx, cz, cx + cw, cz + cd, .1, .4); bx(M.sofa, cx + cw - 8, cz, cx + cw, cz + cd, .4, .85); bx(M.sofa, cx, cz, cx + cw, cz + 5, .4, .62); bx(M.sofa, cx, cz + cd - 5, cx + cw, cz + cd, .4, .62); bx(M.cushion, cx + 1, cz + 6, cx + cw - 8, cz + cd - 6, .4, .5);
+    bx(M.wood, tx, tz, tx + tw, tz + td, .36, .42); for (const u of [tx + 2, tx + tw - 4]) for (const v of [tz + 2, tz + td - 4]) bx(M.wood, u, v, u + 2, v + 2, 0, .36);
+  }
   bx(M.wood, 546, 699, 562, 714, 0, .45);
   for (const x of [324, 368, 411, 455]) { const [X, Z] = p2(x, 415); b.box(M.white, X - .2, X + .2, y, y + .42, Z - .3, Z + .3); }
   { const [a, c] = p2(305, 571), [d, e] = p2(482, 597); b.box(M.wood, a, d, y, y + 1, c, e); }

@@ -58,6 +58,8 @@ export const shelters = [
 
 // Tempat tidur kamar tamu lantai 2 (piksel denah 2): x, y, panjang, lebar, sisi kepala.
 export const beds = [[305, 214, 90, 78, 'w'], [1000, 380, 91, 80, 'e'], [1000, 722, 91, 80, 'e']];
+// Area duduk santai mushola (setelah salat): sofa, kursi, meja kecil.
+export const seats = { sofa: [604, 723, 84, 34], chair: [697, 762, 32, 32], table: [627, 768, 38, 17] };
 
 // Ruang. Fungsi kamar tamu dan mushola di lantai 2 dari pengguna gedung (tidak tertulis di denah).
 export const rooms = [
@@ -72,7 +74,7 @@ export const rooms = [
   { id: 'nw', f: 2, n: 'Kamar Tamu 1', r: [301, 190, 565, 393], at: 'nw', lab: [455, 250], c: 0x9fb4c9 },
   { id: 'wc2', f: 2, n: 'WC Lantai 2', r: [301, 393, 478, 527], at: 'w2', lab: [400, 490], c: 0xc4d6dc },
   { id: 'store', f: 2, n: 'Ruang Kecil Selatan', r: [765, 718, 830, 851], at: 'sr', lab: [797, 800], c: 0xc9c3b8 },
-  { id: 'sel', f: 2, n: 'Mushola', r: [301, 718, 765, 851], at: 's2', lab: [660, 765], c: 0x3f7f68 },
+  { id: 'sel', f: 2, n: 'Mushola', r: [301, 718, 765, 851], at: 's2', lab: [440, 734], c: 0x3f7f68 },
   { id: 'ne', f: 2, n: 'Kamar Tamu 2', r: [895, 322, 1095, 586], at: 'ne', lab: [955, 465], c: 0xcbb393 },
   { id: 'se', f: 2, n: 'Kamar Tamu 3', r: [830, 586, 1095, 851], at: 'se', lab: [945, 720], c: 0xcbb393, not: [830, 586, 895, 718] },
   { id: 'kor', f: 2, n: 'Koridor Lantai 2', r: [478, 322, 895, 718], at: 'n1', lab: [700, 390], c: 0xdcdcd8 },
@@ -90,13 +92,13 @@ n1('k', 625, 415); n1('xk', 625, 310, 'EXIT Dapur'); n1('xm', 562, 310, 'EXIT 2 
 n1('gW', 600, 715); n1('gE', 900, 715); n1('w', 425, 576);
 n2('nw', 470, 260); n2('nwd', 535, 300); n2('nwe', 535, 366); n2('c3', 592, 366); n2('c2b', 592, 422); n2('c2', 525, 425); n2('T0', 525, 628);
 n2('n1', 700, 422); n2('ne0', 862, 422); n2('ne1', 925, 418); n2('ne', 955, 420); n2('se0', 862, 690); n2('se1', 862, 765); n2('se', 955, 760);
-n2('s0', 522, 695); n2('s1', 522, 770); n2('s2', 650, 790); n2('sd', 738, 742); n2('sr', 795, 760);
+n2('s0', 522, 695); n2('s1', 522, 770); n2('s2', 600, 802); n2('sm', 746, 814); n2('sd', 746, 742); n2('sr', 795, 760);
 n2('w2', 425, 490); n2('w2d', 354, 500); n2('w2o', 354, 548); n2('w2c', 525, 548);
 const raw = (id, p, f) => { N[id] = { p, e: [], f }; };
 raw('top', [4.2, H1, 9.93], 2); raw('m1', [1, H1 / 2, 9.93], 2); raw('l1', [.5, H1 / 2, 9.98], 2); raw('l2', [.5, H1 / 2, 11.27], 1); raw('m2', [1, H1 / 2, 11.32], 1); raw('bot', [4.2, 0, 11.32], 1);
 // R. Meeting sengaja tidak dijadikan jalan tembus: dari hall dan tangga, video mengarahkan ke EXIT 1.
 `me meE xm|hw h0 st lb lo o1 o1b ow ap|hw hwN hcN loN loS|h0 hcS|st hcS|st gW hcS loS|gW gE loS|b1 loN|b1 bd xb xk xm xn xw ap|k xk|w hw
-nw nwd nwe c3 c2b c2 w2c T0 top m1 l1 l2 m2 bot st|c2b n1 ne0 ne1 ne|ne0 se0 se1 se|T0 s0 s1 s2 sd sr|w2 w2d w2o w2c`.split(/[|\n]/).forEach(line => {
+nw nwd nwe c3 c2b c2 w2c T0 top m1 l1 l2 m2 bot st|c2b n1 ne0 ne1 ne|ne0 se0 se1 se|T0 s0 s1 s2 sm sd sr|w2 w2d w2o w2c`.split(/[|\n]/).forEach(line => {
   const a = line.trim().split(' ');
   for (let i = 1; i < a.length; i++) { N[a[i - 1]].e.push(a[i]); N[a[i]].e.push(a[i - 1]); }
 });
